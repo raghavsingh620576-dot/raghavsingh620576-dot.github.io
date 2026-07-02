@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raghav | Builder Log</title>
+
+<!-- ==========================================================
+   YE FILE EDIT KARNA BAHUT AASAN HAI:
+   1. Neeche "EDIT YAHAN SE" section mein apna text/naam/links badal do
+   2. Colors CSS variables (:root) mein hain - ek jagah badlo, sab jagah badal jayega
+   3. Naye section add karne ke liye <section> copy-paste karo
+   ========================================================== -->
+
+<style>
+  /* ---------- COLOR & FONT TOKENS (yahan badlo, poori site badlegi) ---------- */
+  :root{
+    --bg: #10101a;
+    --surface: #1a1a2a;
+    --surface-2: #22223a;
+    --text: #eae8f2;
+    --muted: #8f8ca8;
+    --accent: #7c9fff;   /* periwinkle blue - links, highlights */
+    --accent-2: #f2c14e; /* amber - HUD/level markers */
+    --line: #33334d;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    line-height:1.6;
+  }
+
+  h1,h2,h3{
+    font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+    letter-spacing:-0.02em;
+    margin:0 0 .4em 0;
+  }
+
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  .wrap{ max-width:880px; margin:0 auto; padding: 0 24px; }
+
+  /* ---------- HUD-style header bar ---------- */
+  .hud{
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .hud .wrap{ display:flex; justify-content:space-between; }
+  .hud span.dot{ color:var(--accent-2); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 90px 0 60px; }
+  .hero .tag{
+    display:inline-block;
+    color:var(--accent-2);
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    border:1px solid var(--accent-2);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:20px;
+  }
+  .hero h1{ font-size: clamp(36px, 6vw, 58px); }
+  .hero p.sub{ color:var(--muted); font-size:18px; max-width:520px; }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:50px 0; border-top:1px solid var(--line); }
+  section h2{ font-size:26px; }
+  .section-eyebrow{
+    font-size:12px; color:var(--accent); letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;
+  }
+
+  /* ---------- Interest cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover{ transform:translateY(-3px); border-color:var(--accent); }
+  .card h3{ font-size:17px; }
+  .card p{ color:var(--muted); font-size:14px; margin:0; }
+
+  /* ---------- Roadmap / build log (numbered = actual sequence, so justified) ---------- */
+  .log-item{
+    display:flex; gap:18px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .log-item:last-child{ border-bottom:none; }
+  .log-num{
+    color:var(--accent-2);
+    font-family:'Space Grotesk', monospace;
+    font-size:14px;
+    min-width:34px;
+  }
+  .log-status{
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:999px;
+    align-self:start;
+    white-space:nowrap;
+  }
+  .status-done{ background:rgba(124,159,255,.15); color:var(--accent); }
+  .status-progress{ background:rgba(242,193,78,.15); color:var(--accent-2); }
+  .status-next{ background:var(--surface-2); color:var(--muted); }
+
+  .log-item .log-body{ flex:1; }
+  .log-item h4{ margin:0 0 4px 0; font-size:15px; }
+  .log-item p{ margin:0; color:var(--muted); font-size:14px; }
+
+  /* ---------- Contact ---------- */
+  .contact-links{ display:flex; gap:20px; flex-wrap:wrap; margin-top:18px; }
+  .contact-links a{
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:var(--radius);
+    color:var(--text);
+  }
+  .contact-links a:hover{ border-color:var(--accent); text-decoration:none; }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    padding:30px 0 50px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hud">
+    <div class="wrap">
+      <span>Raghav<span class="dot">.</span>build</span>
+      <span>Status: <span class="dot">●</span> Learning in progress</span>
+    </div>
+  </div>
+
+  <!-- ================= EDIT YAHAN SE ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Gamer · 3D Learner · Future Builder</span>
+      <h1>Namaste, main Raghav hoon.</h1>
+      <p class="sub">Main PC gaming, Bollywood cinema, aur 3D modeling (Blender) explore kar raha hoon — aur yehi website meri seekhne ki journey ka pehla step hai, jise main aage app banane mein bhi use karunga.</p>
+    </div>
+  </header>
+
+  <section id="interests">
+    <div class="wrap">
+      <div class="section-eyebrow">Interests</div>
+      <h2>Mujhe kya pasand hai</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🎮 PC Gaming</h3>
+          <p>Open-world, action aur fighting games explore karna, naye setups try karna.</p>
+        </div>
+        <div class="card">
+          <h3>🎬 Bollywood Cinema</h3>
+          <p>Indian cinema follow karna — kahaniyan, franchises, aur naye releases.</p>
+        </div>
+        <div class="card">
+          <h3>🧊 3D Modeling</h3>
+          <p>Blender seekh raha hoon — text, models, aur basic animation se shuru.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-eyebrow">Build Log</div>
+      <h2>Meri seekhne ki roadmap</h2>
+      <div class="log-list">
+        <div class="log-item">
+          <div class="log-num">01</div>
+          <div class="log-body">
+            <h4>Web basics (HTML/CSS/JS)</h4>
+            <p>Ye website usi ka pehla output hai.</p>
+          </div>
+          <span class="log-status status-done">Done</span>
+        </div>
+        <div class="log-item">
+          <div class="log-num">02</div>
+          <div class="log-body">
+            <h4>Blender / 3D fundamentals</h4>
+            <p>Modeling aur basic animation practice.</p>
+          </div>
+          <span class="log-status status-progress">In progress</span>
+        </div>
+        <div class="log-item">
+          <div class="log-num">03</div>
+          <div class="log-body">
+            <h4>App banana (mobile/web app)</h4>
+            <p>Isi website ki logic ko app mein convert karna.</p>
+          </div>
+          <span class="log-status status-next">Next</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-eyebrow">Contact</div>
+      <h2>Judiye mujhse</h2>
+      <div class="contact-links">
+        <a href="mailto:your-email@example.com">Email</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </section>
+  <!-- ================= EDIT YAHAN TAK ================= -->
+
+  <footer>Bana hai HTML + CSS + JS se · Halki, tez, aur badalne mein aasan</footer>
+
+</body>
+</html>
